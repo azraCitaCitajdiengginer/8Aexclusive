@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kelas 8A | Tahun Ajaran 2025/2026</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+    --primary:#2563eb;
+    --secondary:#1e40af;
+    --bg:#f4f7fc;
+    --card:#ffffff;
+    --text:#222;
+}
+
+.dark{
+    --primary:#60a5fa;
+    --secondary:#3b82f6;
+    --bg:#0f172a;
+    --card:#1e293b;
+    --text:#f8fafc;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:var(--bg);
+    color:var(--text);
+    transition:.4s;
+}
+
+/* HERO */
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    color:white;
+    background:
+    linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.55)),
+    url("img/foto1.jpg");
+    background-size:cover;
+    background-position:center;
+}
+
+.hero-content h1{
+    font-size:4rem;
+    margin-bottom:10px;
+}
+
+.hero-content p{
+    font-size:1.2rem;
+}
+
+.hero-content span{
+    color:#93c5fd;
+}
+
+/* NAVBAR */
+
+nav{
+    position:sticky;
+    top:0;
+    z-index:999;
+    background:var(--card);
+    box-shadow:0 2px 15px rgba(0,0,0,.1);
+}
+
+nav ul{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    list-style:none;
+}
+
+nav a{
+    text-decoration:none;
+    color:var(--primary);
+    padding:15px 20px;
+    display:block;
+    font-weight:600;
+}
+
+nav a:hover{
+    background:var(--primary);
+    color:white;
+}
+
+/* DARK BUTTON */
+
+.theme-btn{
+    position:fixed;
+    right:20px;
+    bottom:90px;
+    z-index:1000;
+    border:none;
+    width:55px;
+    height:55px;
+    border-radius:50%;
+    background:var(--primary);
+    color:white;
+    cursor:pointer;
+    font-size:22px;
+}
+
+/* SECTION */
+
+section{
+    max-width:1200px;
+    margin:auto;
+    padding:80px 20px;
+}
+
+.title{
+    text-align:center;
+    margin-bottom:40px;
+    font-size:2.3rem;
+    color:var(--primary);
+}
+
+.card{
+    background:var(--card);
+    padding:25px;
+    border-radius:20px;
+    box-shadow:0 5px 20px rgba(0,0,0,.08);
+}
+
+/* PERANGKAT */
+
+.perangkat{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:20px;
+}
+
+.person{
+    background:var(--card);
+    padding:20px;
+    border-radius:18px;
+    box-shadow:0 5px 15px rgba(0,0,0,.08);
+    border-left:5px solid var(--primary);
+}
+
+/* ABSEN */
+
+.absen-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:20px;
+}
+
+.absen-grid ol{
+    background:var(--card);
+    padding:25px;
+    border-radius:18px;
+    box-shadow:0 5px 15px rgba(0,0,0,.08);
+}
+
+.absen-grid li{
+    margin-bottom:8px;
+}
+
+/* ALBUM */
+
+.album{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:20px;
+}
+
+.album img{
+    width:100%;
+    height:260px;
+    object-fit:cover;
+    border-radius:15px;
+    cursor:pointer;
+    transition:.4s;
+}
+
+.album img:hover{
+    transform:scale(1.05);
+}
+
+/* POPUP */
+
+.popup{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.9);
+    justify-content:center;
+    align-items:center;
+    z-index:9999;
+}
+
+.popup img{
+    max-width:90%;
+    max-height:90%;
+    border-radius:15px;
+}
+
+.close{
+    position:absolute;
+    top:20px;
+    right:30px;
+    color:white;
+    font-size:40px;
+    cursor:pointer;
+}
+
+/* SPOTIFY */
+
+.spotify{
+    text-align:center;
+}
+
+.spotify-btn{
+    background:#1DB954;
+    color:white;
+    text-decoration:none;
+    padding:15px 30px;
+    border-radius:50px;
+    display:inline-block;
+    margin-bottom:25px;
+    font-weight:600;
+}
+
+/* TENTANG */
+
+.about{
+    line-height:2;
+    font-size:1.05rem;
+}
+
+.quote{
+    margin-top:30px;
+    text-align:center;
+    color:var(--primary);
+    font-size:1.4rem;
+    font-weight:700;
+}
+
+/* FOOTER */
+
+footer{
+    text-align:center;
+    padding:30px;
+    background:var(--secondary);
+    color:white;
+}
+
+/* BACK TO TOP */
+
+.top-btn{
+    position:fixed;
+    right:20px;
+    bottom:20px;
+    width:55px;
+    height:55px;
+    border:none;
+    border-radius:50%;
+    background:var(--primary);
+    color:white;
+    font-size:22px;
+    cursor:pointer;
+}
+
+/* ANIMATION */
+
+.hidden{
+    opacity:0;
+    transform:translateY(50px);
+    transition:all .8s;
+}
+
+.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+@media(max-width:768px){
+
+.hero-content h1{
+    font-size:2.5rem;
+}
+
+.title{
+    font-size:1.8rem;
+}
+
+}
+
+</style>
+</head>
+<body>
+
+<header class="hero">
+<div class="hero-content">
+    <h1>KELAS <span>8A</span></h1>
+    <p>Tahun Ajaran 2025/2026</p>
+    <br>
+    <p>"Bersama dalam cerita, tumbuh dalam kenangan."</p>
+</div>
+</header>
+
+<nav>
+<ul>
+<li><a href="#perangkat">Perangkat Kelas</a></li>
+<li><a href="#absen">Absen</a></li>
+<li><a href="#album">Album</a></li>
+<li><a href="#spotify">Spotify</a></li>
+<li><a href="#tentang">Tentang</a></li>
+</ul>
+</nav>
+
+<section id="perangkat" class="hidden">
+<h2 class="title">Perangkat Kelas</h2>
+
+<div class="perangkat">
+
+<div class="person"><b>Wali Kelas</b><br>Novita Yuresni, S.Pd</div>
+<div class="person"><b>Ketua</b><br>Auran Fata Aqlia</div>
+<div class="person"><b>Wakil Ketua</b><br>Hizam Patricio Airiko</div>
+<div class="person"><b>Sekretaris 1</b><br>Azra Novelia</div>
+<div class="person"><b>Sekretaris 2</b><br>Fahira Dechi Khumaira</div>
+<div class="person"><b>Bendahara</b><br>Syahvira Sandrika</div>
+<div class="person"><b>Keamanan 1</b><br>Ataya Dirga R. Z</div>
+<div class="person"><b>Keamanan 2</b><br>Rafif Dzakwan Widaka</div>
+<div class="person"><b>Penanggung Jawab 1</b><br>Hutri Zacky Ramadhan</div>
+<div class="person"><b>Penanggung Jawab 2</b><br>Adelia Gladish Emelsend</div>
+
+</div>
+</section>
+
+<section id="absen" class="hidden">
+<h2 class="title">Daftar Absen</h2>
+
+<div class="absen-grid">
+
+<ol>
+<li>Adelia Gladish Emelsend</li>
+<li>Adinda Ayuri</li>
+<li>Aisyah Siti Alya</li>
+<li>Alby Luthfy Afsar</li>
+<li>Ataya Dirga R. Z</li>
+<li>Auran Fata Aqlia</li>
+<li>Azka Aldric Admi</li>
+<li>Azra Novelia</li>
+<li>Bilqisti Rana Oktora</li>
+<li>Callista Azzahra Arsa</li>
+<li>Fachreel Akbar Dizolimi</li>
+<li>Fahira Dechi Khumaira</li>
+<li>Faiza Afifa Fadli</li>
+<li>Fara Joda Ananta</li>
+<li>Hizam Patricio Airiko</li>
+<li>Hutri Zacky Ramadhan</li>
+<li>Jacob Athallah Hadyan</li>
+</ol>
+
+<ol start="18">
+<li>Lulu Ul Ufaira Naura</li>
+<li>Luthvia Aini</li>
+<li>Melani Wijayani</li>
+<li>Melodia Zahira Monro</li>
+<li>Muhammad Afwan</li>
+<li>Muhammad Arkan Athallah</li>
+<li>Muhammad Athar Alfirdaus</li>
+<li>Muhammad Aziiz Ramadhan</li>
+<li>Nada Lacrisya</li>
+<li>Nada Oktaviani</li>
+<li>Naomi Noveline Kayama</li>
+<li>Naura Safaraz Zuhra</li>
+<li>Radyattul Ramadhan</li>
+<li>Rafif Dzakwan Widaka</li>
+<li>Ragib Atariz</li>
+<li>Rahma Alika Humaira</li>
+<li>Syahvira Sandrika</li>
+</ol>
+
+</div>
+</section>
+
+<section id="album" class="hidden">
+<h2 class="title">Album Kenangan</h2>
+
+<div class="album">
+<img src="foto1.jpeg" alt="">
+<img src="foto12.jpeg" alt="">
+<img src="foto10.jpeg" alt="">
+<img src="foto9.jpeg" alt="">
+<img src="foto8.jpeg" alt="">
+<img src="foto6.jpeg" alt="">
+<img src="foto7.jpeg" alt="">
+<img src="foto 13.jpeg" alt="">
+<img src="foto 14.jpeg" alt="">
+<img src="foto 15.jpeg" alt="">
+<img src="foto 16.jpeg" alt="">
+<img src="foto 17.jpeg" alt="">
+<img src="foto 18.jpeg" alt="">
+<img src="foto 19.jpeg" alt="">
+<img src="foto 20.jpeg" alt="">
+<img src="foto 21.jpeg" alt="">
+<img src="foto 22.jpeg" alt="">
+</div>
+
+<br>
+<p style="text-align:center;">
+Masukkan foto ke folder <b>img</b> dengan nama foto1.jpg sampai foto6.jpg
+</p>
+
+</section>
+
+<section id="spotify" class="hidden">
+<h2 class="title">Playlist Spotify Kelas</h2>
+
+<div class="card spotify">
+
+<a class="spotify-btn"
+href="https://open.spotify.com/playlist/61H6CGvzdQus13VMrwjs1l?si=ZKbVss28QKakWSFFp4oNdg"
+target="_blank">
+🎵 Buka Playlist Spotify
+</a>
+
+<iframe
+style="border-radius:12px"
+src="https://open.spotify.com/embed/playlist/61H6CGvzdQus13VMrwjs1l"
+width="100%"
+height="400"
+frameborder="0"
+allowfullscreen=""
+allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture">
+</iframe>
+
+</div>
+</section>
+
+<section id="tentang" class="hidden">
+<h2 class="title">Tentang Kami</h2>
+
+<div class="card about">
+
+<p>
+Kami merupakan Siswa Siswi Kelas 8A Tahun Ajaran 2025/2026.
+Kelas 8A merupakan salah satu kelas unggul di SMP Negeri 11 Padang pada tahun 2025/2026, di 8A banyak siswa berprestasi dari bidang akademik maupun non akademik.
+</p>
+
+<br>
+
+<p>
+Kelas kami terletak di lantai 2 di pojok yang memiliki banyak kenangan.
+Entah itu bermain di depan kelas saat jam kosong atau selesai istirahat.
+</p>
+
+<div class="quote">
+KAMI KELAS 8A TAHUN AJARAN 2025/2026 MENGUCAPKAN<br>
+"KAMI PAMIT"
+</div>
+
+</div>
+</section>
+
+<footer>
+© Kelas 8A • SMP Negeri 11 Padang • 2025/2026
+</footer>
+
+<button class="theme-btn" id="themeBtn">🌙</button>
+<button class="top-btn" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<div class="popup" id="popup">
+<span class="close">&times;</span>
+<img id="popup-img">
+</div>
+
+<script>
+
+// DARK MODE
+
+const themeBtn = document.getElementById('themeBtn');
+
+themeBtn.addEventListener('click', () => {
+document.body.classList.toggle('dark');
+
+themeBtn.textContent =
+document.body.classList.contains('dark')
+? '☀️'
+: '🌙';
+});
+
+// POPUP FOTO
+
+const popup = document.getElementById('popup');
+const popupImg = document.getElementById('popup-img');
+
+document.querySelectorAll('.album img').forEach(img => {
+
+img.addEventListener('click', () => {
+
+popup.style.display = 'flex';
+popupImg.src = img.src;
+
+});
+
+});
+
+popup.addEventListener('click', () => {
+popup.style.display = 'none';
+});
+
+// ANIMASI SCROLL
+
+const observer = new IntersectionObserver(entries => {
+
+entries.forEach(entry => {
+
+if(entry.isIntersecting){
+entry.target.classList.add('show');
+}
+
+});
+
+});
+
+document.querySelectorAll('.hidden').forEach(el=>{
+observer.observe(el);
+});
+
+</script>
+
+</body>
+</html>
